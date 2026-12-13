@@ -1,0 +1,40 @@
+Edit target: the attached architectural diagram. Create a corrected clean high-resolution version for a Russian university coursework report, preserving its simple flat diagram style, white background, light-blue model boxes, very light gray consumer boxes, dark gray thin orthogonal arrow connectors, rounded rectangle corners, and plain black sans-serif labels. Landscape aspect ratio about 1.9:1; enough space so every arrow endpoint is unambiguous and labels are readable. This is a precise technical diagram: correct arrows are more important than decoration. No title, no legend, no shadows, no watermark.
+
+Required change: NotificationItem is also used by NotificationsScreen and ServicesScreen. Add both missing arrows. Split ServicesScreen OUT of the old shared box containing ServicesScreen, ServiceDetailScreen, ServiceCard. The new separate box ServicesScreen receives arrows from BOTH NotificationItem and ServiceResponse. The separate shared box containing only ServiceDetailScreen and ServiceCard receives an arrow ONLY from ServiceResponse. Do not leave ServicesScreen duplicated inside the old shared box.
+
+Use EXACTLY these 11 boxes, with verbatim text:
+Three blue model boxes at the top:
+1. NotificationItem
+2. ServiceResponse
+3. RequestResponse
+
+Eight light-gray consumer boxes below, laid out with generous spacing:
+4. AppState
+5. NotificationsScreen
+6. ServicesScreen
+7. ServiceDetailScreen
+   ServiceCard
+   (these two labels are two lines in ONE box)
+8. CityApi и FakeApi
+9. AppDatabase и RequestDao
+   RequestResponse — сущность Room
+   (two lines in ONE box)
+10. ServiceLocator
+11. RequestsScreen / ViewModel
+
+Draw EXACTLY the following 13 directed connections, every arrow starts at a model box and points to a consumer box:
+NotificationItem -> AppState
+NotificationItem -> NotificationsScreen
+NotificationItem -> ServicesScreen
+NotificationItem -> ServiceLocator
+ServiceResponse -> AppState
+ServiceResponse -> ServicesScreen
+ServiceResponse -> [the shared ServiceDetailScreen / ServiceCard box]
+ServiceResponse -> [CityApi и FakeApi]
+ServiceResponse -> ServiceLocator
+RequestResponse -> [CityApi и FakeApi]
+RequestResponse -> [AppDatabase и RequestDao / RequestResponse — сущность Room]
+RequestResponse -> ServiceLocator
+RequestResponse -> [RequestsScreen / ViewModel]
+
+DO NOT draw arrows between consumer boxes; do not reverse any arrow. Do not draw connections to ServiceDetailScreen or ServiceCard from NotificationItem. Keep exactly the original factual relationships plus the two required new consumer relationships; the split of the existing UI box adds one required ServiceResponse connection. All 13 directed connections must be visually traceable. Prefer right-angle routes with as few crossings as possible; crossing lines are not connection junctions. Keep all labels exact; in particular NotificationsScreen plural Notifications, ServicesScreen plural Services, ServiceDetailScreen singular Service, and NotificationItem singular Notification.
